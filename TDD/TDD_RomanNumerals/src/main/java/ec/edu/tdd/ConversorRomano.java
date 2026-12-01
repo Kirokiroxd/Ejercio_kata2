@@ -40,7 +40,7 @@ public class ConversorRomano {
         if (romano.length() == 2) {
             int primero = obtenerValorSimbolo(romano.charAt(0));
             int segundo = obtenerValorSimbolo(romano.charAt(1));
-            if (primero < segundo) {
+            if (esNotacionSustractiva(primero, segundo)) {
                 return segundo - primero;
             }
         }
@@ -50,6 +50,10 @@ public class ConversorRomano {
             total += obtenerValorSimbolo(simbolo);
         }
         return total;
+    }
+
+    private boolean esNotacionSustractiva(int valorActual, int valorSiguiente) {
+        return valorActual < valorSiguiente;
     }
 
     private int obtenerValorSimbolo(char simbolo) {

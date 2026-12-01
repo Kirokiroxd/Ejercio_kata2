@@ -1,7 +1,6 @@
 package ec.edu.tdd;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -42,33 +41,16 @@ class ConversorRomanoANaturalTest {
         assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @Test
-    void convierteIVEnCuatro() {
-        assertEquals(4, conversor.convertir("IV"));
-    }
-
-    @Test
-    void convierteIXEnNueve() {
-        assertEquals(9, conversor.convertir("IX"));
-    }
-
-    @Test
-    void convierteXLEnCuarenta() {
-        assertEquals(40, conversor.convertir("XL"));
-    }
-
-    @Test
-    void convierteXCEnNoventa() {
-        assertEquals(90, conversor.convertir("XC"));
-    }
-
-    @Test
-    void convierteCDEnCuatrocientos() {
-        assertEquals(400, conversor.convertir("CD"));
-    }
-
-    @Test
-    void convierteCMEnNovecientos() {
-        assertEquals(900, conversor.convertir("CM"));
+    @ParameterizedTest
+    @CsvSource({
+        "IV, 4",
+        "IX, 9",
+        "XL, 40",
+        "XC, 90",
+        "CD, 400",
+        "CM, 900"
+    })
+    void convierteNumerosConNotacionSustractiva(String romano, int esperado) {
+        assertEquals(esperado, conversor.convertir(romano));
     }
 }
