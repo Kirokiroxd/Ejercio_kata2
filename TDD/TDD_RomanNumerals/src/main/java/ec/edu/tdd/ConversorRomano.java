@@ -37,6 +37,14 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
+        if (romano.length() == 2) {
+            int primero = obtenerValorSimbolo(romano.charAt(0));
+            int segundo = obtenerValorSimbolo(romano.charAt(1));
+            if (primero < segundo) {
+                return segundo - primero;
+            }
+        }
+
         int total = 0;
         for (char simbolo : romano.toCharArray()) {
             total += obtenerValorSimbolo(simbolo);
