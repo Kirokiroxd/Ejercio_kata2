@@ -1,6 +1,7 @@
 package ec.edu.tdd;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -52,5 +53,35 @@ class ConversorRomanoANaturalTest {
     })
     void convierteNumerosConNotacionSustractiva(String romano, int esperado) {
         assertEquals(esperado, conversor.convertir(romano));
+    }
+
+    @Test
+    void convierteXIVEnCatorce() {
+        assertEquals(14, conversor.convertir("XIV"));
+    }
+
+    @Test
+    void convierteXLIIEnCuarentaYDos() {
+        assertEquals(42, conversor.convertir("XLII"));
+    }
+
+    @Test
+    void convierteXCIXEnNoventaYNueve() {
+        assertEquals(99, conversor.convertir("XCIX"));
+    }
+
+    @Test
+    void convierteMCMXCIVEnMilNovecientosNoventaYCuatro() {
+        assertEquals(1994, conversor.convertir("MCMXCIV"));
+    }
+
+    @Test
+    void convierteMMXXVIEnDosMilVeintiseis() {
+        assertEquals(2026, conversor.convertir("MMXXVI"));
+    }
+
+    @Test
+    void convierteMMMCMXCIXEnTresMilNovecientosNoventaYNueve() {
+        assertEquals(3999, conversor.convertir("MMMCMXCIX"));
     }
 }
