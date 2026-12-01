@@ -37,10 +37,11 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
-        if (romano.length() == 1) {
-            return obtenerValorSimbolo(romano.charAt(0));
+        int total = 0;
+        for (int i = 0; i < romano.length(); i++) {
+            total += obtenerValorSimbolo(romano.charAt(i));
         }
-        return 0;
+        return total;
     }
 
     private int obtenerValorSimbolo(char simbolo) {
