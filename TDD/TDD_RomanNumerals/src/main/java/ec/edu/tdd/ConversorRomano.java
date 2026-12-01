@@ -37,17 +37,15 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
-        if (romano.length() == 2) {
-            int primero = obtenerValorSimbolo(romano.charAt(0));
-            int segundo = obtenerValorSimbolo(romano.charAt(1));
-            if (esNotacionSustractiva(primero, segundo)) {
-                return segundo - primero;
-            }
-        }
-
         int total = 0;
-        for (char simbolo : romano.toCharArray()) {
-            total += obtenerValorSimbolo(simbolo);
+        for (int i = 0; i < romano.length(); i++) {
+            int valorActual = obtenerValorSimbolo(romano.charAt(i));
+            if (i + 1 < romano.length()
+                    && esNotacionSustractiva(valorActual, obtenerValorSimbolo(romano.charAt(i + 1)))) {
+                total -= valorActual;
+            } else {
+                total += valorActual;
+            }
         }
         return total;
     }
