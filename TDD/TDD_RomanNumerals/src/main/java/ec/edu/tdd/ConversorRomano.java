@@ -37,14 +37,21 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
-        return switch (romano) {
-            case "I" -> 1;
-            case "V" -> 5;
-            case "X" -> 10;
-            case "L" -> 50;
-            case "C" -> 100;
-            case "D" -> 500;
-            case "M" -> 1000;
+        if (romano.length() == 1) {
+            return obtenerValorSimbolo(romano.charAt(0));
+        }
+        return 0;
+    }
+
+    private int obtenerValorSimbolo(char simbolo) {
+        return switch (simbolo) {
+            case 'I' -> 1;
+            case 'V' -> 5;
+            case 'X' -> 10;
+            case 'L' -> 50;
+            case 'C' -> 100;
+            case 'D' -> 500;
+            case 'M' -> 1000;
             default -> 0;
         };
     }
