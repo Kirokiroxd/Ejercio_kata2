@@ -1,7 +1,7 @@
-
 package ec.edu.tdd;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 public class ConversorRomano {
 
@@ -16,6 +16,10 @@ public class ConversorRomano {
         "C", "XC", "L", "XL",
         "X", "IX", "V", "IV", "I"
     };
+
+    private static final Pattern PATRON_ROMANO_CANONICO = Pattern.compile(
+        "^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$"
+    );
 
     public String convertir(int numero) {
 
@@ -39,6 +43,11 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
+        String normalizado = normalizarYValidar(romano);
+        return calcularValorNatural(normalizado);
+    }
+
+    private String normalizarYValidar(String romano) {
         if (romano == null || romano.isBlank()) {
             throw new IllegalArgumentException(
                 "El número romano no puede ser nulo ni estar vacío."
@@ -46,17 +55,21 @@ public class ConversorRomano {
         }
 
         String normalizado = romano.strip().toUpperCase(Locale.ROOT);
-        if (!normalizado.matches("^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$")) {
+        if (!PATRON_ROMANO_CANONICO.matcher(normalizado).matches()) {
             throw new IllegalArgumentException(
                 "El número romano ingresado no es válido: " + romano
             );
         }
 
+        return normalizado;
+    }
+
+    private int calcularValorNatural(String romanoNormalizado) {
         int total = 0;
         int valorDerecha = 0;
 
-        for (int i = normalizado.length() - 1; i >= 0; i--) {
-            int valorActual = obtenerValorSimbolo(normalizado.charAt(i));
+        for (int i = romanoNormalizado.length() - 1; i >= 0; i--) {
+            int valorActual = obtenerValorSimbolo(romanoNormalizado.charAt(i));
             total += esNotacionSustractiva(valorActual, valorDerecha)
                 ? -valorActual
                 : valorActual;

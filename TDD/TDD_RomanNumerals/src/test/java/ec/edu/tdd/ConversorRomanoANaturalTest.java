@@ -1,13 +1,16 @@
 package ec.edu.tdd;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+@DisplayName("Parte 2: Conversión de números romanos a naturales")
 class ConversorRomanoANaturalTest {
 
     private ConversorRomano conversor;
@@ -17,7 +20,7 @@ class ConversorRomanoANaturalTest {
         conversor = new ConversorRomano();
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0} -> {1}")
     @CsvSource({
         "I, 1",
         "V, 5",
@@ -31,7 +34,7 @@ class ConversorRomanoANaturalTest {
         assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0} -> {1}")
     @CsvSource({
         "II, 2",
         "III, 3",
@@ -43,7 +46,7 @@ class ConversorRomanoANaturalTest {
         assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0} -> {1}")
     @CsvSource({
         "IV, 4",
         "IX, 9",
@@ -56,7 +59,7 @@ class ConversorRomanoANaturalTest {
         assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @ParameterizedTest
+    @ParameterizedTest(name = "{0} -> {1}")
     @CsvSource({
         "XIV, 14",
         "XLII, 42",
@@ -69,71 +72,43 @@ class ConversorRomanoANaturalTest {
         assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @Test
-    void convierteMinusculasYCombinadas() {
-        assertEquals(14, conversor.convertir("xiv"));
-        assertEquals(1994, conversor.convertir("McMxCiV"));
+    @ParameterizedTest(name = "Normaliza \"{0}\" -> {1}")
+    @CsvSource({
+        "'xiv', 14",
+        "'mcmxciv', 1994",
+        "'McMxCiV', 1994",
+        "'  XLII  ', 42",
+        "'  ix\t', 9"
+    })
+    void convierteEntradasConMinusculasYEspacios(String romano, int esperado) {
+        assertEquals(esperado, conversor.convertir(romano));
     }
 
-    @Test
-    void convierteConEspaciosAlrededor() {
-        assertEquals(42, conversor.convertir("  XLII  "));
-        assertEquals(9, conversor.convertir("  ix\t"));
-    }
-
-    @Test
-    void rechazaCadenaNula() {
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   ", "\t\n"})
+    void rechazaEntradasNulasOVacias(String entradaInvalida) {
         assertThrows(
             IllegalArgumentException.class,
-            () -> conversor.convertir(null)
-        );
-    }
-
-    @Test
-    void rechazaCadenaVaciaOSoloEspacios() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("   ")
+            () -> conversor.convertir(entradaInvalida)
         );
     }
 
-    @Test
-    void rechazaCaracteresInvalidos() {
+    @ParameterizedTest(name = "Rechaza entrada inválida \"{0}\"")
+    @ValueSource(strings = {
+        "ABCD",
+        "123",
+        "X1V",
+        "X V",
+        "IIII",
+        "VV",
+        "IC",
+        "MMMM"
+    })
+    void rechazaCaracteresYSecuenciasRomanasInvalidas(String entradaInvalida) {
         assertThrows(
             IllegalArgumentException.class,
-            () -> conversor.convertir("ABCD")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("X1V")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("X V")
-        );
-    }
-
-    @Test
-    void rechazaSecuenciasRomanasInvalidas() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("IIII")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("VV")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("IC")
-        );
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> conversor.convertir("MMMM")
+            () -> conversor.convertir(entradaInvalida)
         );
     }
 }
