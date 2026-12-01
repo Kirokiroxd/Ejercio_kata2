@@ -38,8 +38,8 @@ public class ConversorRomano {
 
     public int convertir(String romano) {
         int total = 0;
-        for (int i = 0; i < romano.length(); i++) {
-            total += obtenerValorSimbolo(romano.charAt(i));
+        for (char simbolo : romano.toCharArray()) {
+            total += obtenerValorSimbolo(simbolo);
         }
         return total;
     }
