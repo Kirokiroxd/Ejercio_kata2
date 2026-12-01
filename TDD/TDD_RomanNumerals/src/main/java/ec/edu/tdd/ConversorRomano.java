@@ -38,15 +38,16 @@ public class ConversorRomano {
 
     public int convertir(String romano) {
         int total = 0;
-        for (int i = 0; i < romano.length(); i++) {
+        int valorDerecha = 0;
+
+        for (int i = romano.length() - 1; i >= 0; i--) {
             int valorActual = obtenerValorSimbolo(romano.charAt(i));
-            if (i + 1 < romano.length()
-                    && esNotacionSustractiva(valorActual, obtenerValorSimbolo(romano.charAt(i + 1)))) {
-                total -= valorActual;
-            } else {
-                total += valorActual;
-            }
+            total += esNotacionSustractiva(valorActual, valorDerecha)
+                ? -valorActual
+                : valorActual;
+            valorDerecha = valorActual;
         }
+
         return total;
     }
 
