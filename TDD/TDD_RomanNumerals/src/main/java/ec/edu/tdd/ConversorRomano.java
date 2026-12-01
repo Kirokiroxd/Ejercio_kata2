@@ -1,6 +1,8 @@
 
 package ec.edu.tdd;
 
+import java.util.Locale;
+
 public class ConversorRomano {
 
     private static final int[] VALORES = {
@@ -37,11 +39,24 @@ public class ConversorRomano {
     }
 
     public int convertir(String romano) {
+        if (romano == null || romano.isBlank()) {
+            throw new IllegalArgumentException(
+                "El número romano no puede ser nulo ni estar vacío."
+            );
+        }
+
+        String normalizado = romano.strip().toUpperCase(Locale.ROOT);
+        if (!normalizado.matches("^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$")) {
+            throw new IllegalArgumentException(
+                "El número romano ingresado no es válido: " + romano
+            );
+        }
+
         int total = 0;
         int valorDerecha = 0;
 
-        for (int i = romano.length() - 1; i >= 0; i--) {
-            int valorActual = obtenerValorSimbolo(romano.charAt(i));
+        for (int i = normalizado.length() - 1; i >= 0; i--) {
+            int valorActual = obtenerValorSimbolo(normalizado.charAt(i));
             total += esNotacionSustractiva(valorActual, valorDerecha)
                 ? -valorActual
                 : valorActual;
@@ -64,7 +79,9 @@ public class ConversorRomano {
             case 'C' -> 100;
             case 'D' -> 500;
             case 'M' -> 1000;
-            default -> 0;
+            default -> throw new IllegalArgumentException(
+                "Símbolo romano inválido: " + simbolo
+            );
         };
     }
 }
